@@ -25,7 +25,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -34,5 +34,5 @@ def pomFile = new File(dir, 'pom.xml')
 def pomText = pomFile.text
 pomText = pomText.replace('<app.name>MyApp</app.name>', '<app.name>MyApp-v2</app.name>')
 pomFile.text = pomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'change app.name property')

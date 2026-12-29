@@ -22,7 +22,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -31,5 +31,5 @@ def pomFile = new File(dir, 'pom.xml')
 def pomText = pomFile.text
 pomText = pomText.replace('<argLine>-Dexample.flag=a</argLine>', '<argLine>-Dexample.flag=b</argLine>')
 pomFile.text = pomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'change argLine in pluginManagement (issue #228)')

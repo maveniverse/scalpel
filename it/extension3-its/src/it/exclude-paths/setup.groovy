@@ -22,7 +22,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -31,5 +31,5 @@ new File(dir, 'README.md').text = '# Test Project'
 // Add a source file in module-b (should NOT be excluded)
 new File(dir, 'module-b/src/main/java').mkdirs()
 new File(dir, 'module-b/src/main/java/Foo.java').text = 'public class Foo {}'
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'add README and source to module-b')

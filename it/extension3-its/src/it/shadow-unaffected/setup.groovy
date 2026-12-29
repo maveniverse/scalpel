@@ -26,7 +26,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -48,7 +48,7 @@ new File(dir, 'gated-module/pom.xml').text = '''\
     <version>0.1.0-SNAPSHOT</version>
 </project>
 '''
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'update gated-module/pom.xml — not part of reactor, no module affected')
 
 new File(dir, 'target').mkdirs()

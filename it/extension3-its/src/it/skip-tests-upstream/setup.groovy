@@ -24,12 +24,12 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
 // Only change module-b source
 new File(dir, 'module-b/src/main/java').mkdirs()
 new File(dir, 'module-b/src/main/java/Bar.java').text = 'public class Bar {}'
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'add source to module-b')

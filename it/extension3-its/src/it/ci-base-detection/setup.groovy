@@ -43,7 +43,7 @@ exec('git', 'config', 'user.name', 'Test')
 exec('git', 'remote', 'add', 'origin', remoteDir.absolutePath)
 
 // 3. Commit initial state and push (creates local origin/main tracking ref)
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'push', 'origin', 'HEAD:refs/heads/main')
 
@@ -53,5 +53,5 @@ exec('git', 'push', 'origin', 'HEAD:refs/heads/base')
 // 5. Make a source change and commit on the working branch
 new File(dir, 'module-a/src/main/java').mkdirs()
 new File(dir, 'module-a/src/main/java/Foo.java').text = 'public class Foo {}'
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'add source to module-a')

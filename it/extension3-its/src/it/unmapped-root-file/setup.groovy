@@ -24,7 +24,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -32,5 +32,5 @@ exec('git', 'branch', 'base')
 new File(dir, 'settings.properties').text = 'timeout=30\n'
 new File(dir, 'module-a/src/main/java').mkdirs()
 new File(dir, 'module-a/src/main/java/Foo.java').text = 'class Foo {}\n'
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'add settings.properties and change module-a')
