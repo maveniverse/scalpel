@@ -25,7 +25,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -45,5 +45,5 @@ bomText = bomText.replace(
         </dependencies>
     </dependencyManagement>""")
 bomPom.text = bomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'bump commons-lang version and add new unused commons-io managed dep')

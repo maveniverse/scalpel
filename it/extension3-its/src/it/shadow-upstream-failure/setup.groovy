@@ -26,12 +26,12 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
 // Create a source file in module-c: the only change base..HEAD
 new File(dir, 'module-c/src/main/java').mkdirs()
 new File(dir, 'module-c/src/main/java/App.java').text = 'public class App {}'
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'add source to module-c')

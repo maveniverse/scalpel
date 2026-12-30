@@ -22,7 +22,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -31,5 +31,5 @@ def bomPom = new File(dir, 'bom/pom.xml')
 def bomText = bomPom.text
 bomText = bomText.replace('<commons-lang.version>2.5</commons-lang.version>', '<commons-lang.version>2.6</commons-lang.version>')
 bomPom.text = bomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'bump commons-lang version in BOM')

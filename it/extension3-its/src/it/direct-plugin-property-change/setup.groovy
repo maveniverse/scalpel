@@ -25,7 +25,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -34,5 +34,5 @@ def pomFile = new File(dir, 'pom.xml')
 def pomText = pomFile.text
 pomText = pomText.replace('<lab.forks>1</lab.forks>', '<lab.forks>2</lab.forks>')
 pomFile.text = pomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'change lab.forks from 1 to 2 (issue #241)')

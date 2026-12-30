@@ -24,7 +24,7 @@ def exec = { String... args ->
 exec('git', 'init')
 exec('git', 'config', 'user.email', 'test@test.com')
 exec('git', 'config', 'user.name', 'Test')
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'initial')
 exec('git', 'branch', 'base')
 
@@ -34,5 +34,5 @@ def pomText = pomFile.text
 pomText = pomText.replace('<app.version>1.0</app.version>', '<app.version>2.0</app.version>')
 pomText = pomText.replace('<staging.url>http://staging.example.com</staging.url>', '<staging.url>http://staging-v2.example.com</staging.url>')
 pomFile.text = pomText
-exec('git', 'add', '.')
+exec('git', 'add', '.', ':!build.log')
 exec('git', 'commit', '-m', 'change properties in both profiles')
